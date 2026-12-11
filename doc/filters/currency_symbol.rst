@@ -16,7 +16,7 @@ By default, the filter uses the current locale. You can pass it explicitly:
 
 .. code-block:: twig
 
-    {# ¥ #}
+    {# JPY #}
     {{ 'JPY'|currency_symbol('fr') }}
 
 .. note::

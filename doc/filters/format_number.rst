@@ -12,10 +12,10 @@ You can pass attributes to tweak the output:
 .. code-block:: twig
 
     {# 12.34 #}
-    {{ '12.345'|format_number({rounding_mode: 'floor'}) }}
+    {{ '12.345'|format_number({rounding_mode: 'floor', max_fraction_digit: 2}) }}
 
-    {# 1000000.0000 #}
-    {{ '1000000'|format_number({fraction_digit: 4}) }}
+    {# 1,000,000.0000 #}
+    {{ '1000000'|format_number({fraction_digit: 4}, locale: 'en') }}
 
 The list of supported options:
 
@@ -113,8 +113,11 @@ The list of supported styles:
 
 * ``currency``::
 
-        {# $1,234.56 #}
+        {# ¤1,234.56 #}
         {{ 1234.56 | format_number(style: 'currency', locale: 'en') }}
+
+  The ``¤`` sign stands for an unknown currency. To format an amount in a given
+  currency, use the :doc:`format_currency<format_currency>` filter instead.
 
 * ``percent``::
 
@@ -123,7 +126,7 @@ The list of supported styles:
 
 * ``scientific``::
 
-        {# 1.23456789e+3 #}
+        {# 1.23456789E3 #}
         {{ 1234.56789 | format_number(style: 'scientific', locale: 'en') }}
 
 * ``spellout``::
